@@ -1,0 +1,1 @@
+[29-Oct-2025 05:50:12 UTC] PHP Fatal error:  Trait "App\Mail\Queueable" not found in /home/qfh9zrytfhm0/public_html/kan.nabitspl.com/app/Mail/ContactFormMail.php on line 14
