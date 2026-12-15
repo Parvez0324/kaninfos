@@ -16,7 +16,7 @@
     $clients = [
         ['kalelogistics_logo.png', 'Kale Logistics Solutions'],
         ['HDFC_ERGO_Logo_2025.png', 'HDFC ERGO General Insurance'],
-        ['kotak-mahindra-bank-tenders-informati/Power BIon-service.png', 'Kotak Mahindra Bank'],
+        ['kotak-securities-logo.svg', 'Kotak Securities'],
         ['piramal-pharma-logo.png', 'Piramal Pharma Solutions'],
         ['HDFCLife25Yearslogo.png', 'HDFC Life Insurance'],
         ['tata-aia.png', 'Tata AIA Life Insurance'],
