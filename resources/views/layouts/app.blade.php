@@ -23,10 +23,43 @@
     
     <meta charset="UTF-8">
 
-    <!-- Browser Tab Favicon (Using New Logo) -->
-    <link rel="icon" type="image/png" href="{{ asset('images/KANGlobal-CorporateLogo-Normal.png') }}?v=2">
-    <link rel="shortcut icon" href="{{ asset('images/KANGlobal-CorporateLogo-Normal.png') }}?v=2">
-    <link rel="apple-touch-icon" href="{{ asset('images/KANGlobal-CorporateLogo-Normal.png') }}">
+    <!-- Browser Tab Dynamic Favicon (Light: Blue, Dark: White) -->
+    @php
+        $kanFavLight = asset('images/kan-favicon-light.png') . '?v=' . (file_exists(public_path('images/kan-favicon-light.png')) ? filemtime(public_path('images/kan-favicon-light.png')) : '20261216');
+        $kanFavDark = asset('images/kan-favicon-dark.png') . '?v=' . (file_exists(public_path('images/kan-favicon-dark.png')) ? filemtime(public_path('images/kan-favicon-dark.png')) : '20261216');
+    @endphp
+    <link rel="icon" type="image/png" sizes="64x64" href="{{ $kanFavLight }}" media="(prefers-color-scheme: light)">
+    <link rel="icon" type="image/png" sizes="64x64" href="{{ $kanFavDark }}" media="(prefers-color-scheme: dark)">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ $kanFavLight }}">
+    <script>
+        (function () {
+            var lightHref = @json($kanFavLight);
+            var darkHref = @json($kanFavDark);
+            function applyKanFavicon(isDark) {
+                var link = document.getElementById('kan-dynamic-favicon');
+                if (!link) {
+                    link = document.createElement('link');
+                    link.id = 'kan-dynamic-favicon';
+                    link.rel = 'icon';
+                    link.type = 'image/png';
+                    link.sizes = '64x64';
+                    document.head.appendChild(link);
+                }
+                link.href = isDark ? darkHref : lightHref;
+            }
+            if (window.matchMedia) {
+                var mq = window.matchMedia('(prefers-color-scheme: dark)');
+                applyKanFavicon(mq.matches);
+                if (mq.addEventListener) {
+                    mq.addEventListener('change', function (e) { applyKanFavicon(e.matches); });
+                } else if (mq.addListener) {
+                    mq.addListener(function (e) { applyKanFavicon(e.matches); });
+                }
+            } else {
+                applyKanFavicon(false);
+            }
+        })();
+    </script>
 
     <title>@yield('title', 'KAN Infocom - IT Solutions & Services')</title>
 
@@ -65,13 +98,6 @@
         rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
 
-    <!-- Favicons -->
-    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}">
-    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}">
-    <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('favicon-16x16.png') }}">
-    <link rel="shortcut icon" href="{{ asset('favicon.ico') }}">
-    <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
-    <link rel="shortcut icon" href="{{ asset('images/KANGlobal-CorporateLogo-Normal.png') }}">
     
     <!-- Website tracking --> <script>window.wt=window.wt||function(){(wt.q=wt.q||[]).push(arguments)};</script> <script async src="https://crm.kaninfos.com/wt/t.js?k=wt_3wwpabjjl3cmj2dgirlyudyjw4hhlxba"></script>
 
