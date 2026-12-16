@@ -25,8 +25,8 @@
 
     <!-- Browser Tab Dynamic Favicon (Light: Blue, Dark: White) -->
     @php
-        $kanFavLight = asset('images/kan-favicon-light.png') . '?v=' . (file_exists(public_path('images/kan-favicon-light.png')) ? filemtime(public_path('images/kan-favicon-light.png')) : '20261216');
-        $kanFavDark = asset('images/kan-favicon-dark.png') . '?v=' . (file_exists(public_path('images/kan-favicon-dark.png')) ? filemtime(public_path('images/kan-favicon-dark.png')) : '20261216');
+        $kanFavLight = asset('images/kan-favicon-light.png') . '?v=20261216v2';
+        $kanFavDark = asset('images/kan-favicon-dark.png') . '?v=20261216v2';
     @endphp
     <link rel="icon" type="image/png" sizes="64x64" href="{{ $kanFavLight }}" media="(prefers-color-scheme: light)">
     <link rel="icon" type="image/png" sizes="64x64" href="{{ $kanFavDark }}" media="(prefers-color-scheme: dark)">
